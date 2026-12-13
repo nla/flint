@@ -3,7 +3,7 @@
     <parent>
         <artifactId>flint</artifactId>
         <groupId>au.gov.nla</groupId>
-        <version>0.9.4-RELEASE</version>
+        <version>0.10.0-SNAPSHOT</version>
     </parent>
 
     <artifactId>flint-toolwrappers</artifactId>
@@ -30,10 +30,6 @@
             <groupId>org.openpreservation.jhove</groupId>
 			<artifactId>jhove-core</artifactId>
 		</dependency>
-		<!-- note that to use jhove2 a different method of making a single jar
-			is required, or just use the standalone jar and dependencies -->
-		<!-- <dependency> <groupId>org.jhove2</groupId> <artifactId>jhove2</artifactId>
-			<version>2.1.0</version> </dependency> -->
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-core</artifactId>
@@ -41,6 +37,8 @@
 		<dependency>
 			<groupId>org.apache.tika</groupId>
 			<artifactId>tika-parsers-standard-package</artifactId>
+			<version>${tika-parsers.version}</version>
+			<type>pom</type>
 		</dependency>
 		<!-- this is here to stop tika complaining about noclassdeffound see: https://issues.apache.org/jira/browse/COMPRESS-221 -->
 		<dependency>
