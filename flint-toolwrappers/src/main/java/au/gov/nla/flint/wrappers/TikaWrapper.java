@@ -25,6 +25,7 @@ import org.apache.tika.detect.DefaultDetector;
 import org.apache.tika.io.TikaInputStream;
 import org.apache.tika.metadata.Metadata;
 import org.apache.tika.mime.MediaType;
+import org.apache.tika.parser.ParseContext;
 
 /**
  * A class to wrap Apache Tika
@@ -34,6 +35,7 @@ import org.apache.tika.mime.MediaType;
 public class TikaWrapper {
 
 	private final DefaultDetector detector = new DefaultDetector();
+	private final ParseContext parseContext = new ParseContext();
 
 	public TikaWrapper() {
 		// TODO Auto-generated constructor stub
@@ -68,7 +70,7 @@ public class TikaWrapper {
 
 		try {
 			TikaInputStream tis = TikaInputStream.get(pInput);
-			MediaType mt = detector.detect(tis, new Metadata());
+			MediaType mt = detector.detect(tis, new Metadata(), parseContext);
 			type = mt.toString();//e.g. "image/tiff"
 		} catch (IOException e) {
 			// TODO Auto-generated catch block
